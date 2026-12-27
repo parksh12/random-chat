@@ -348,7 +348,9 @@ $("btn-cancel").addEventListener("click", () => {
 });
 // 대기 중 미니게임 (game.js)
 StackGame.init();
+const _miniWait = document.querySelector(".mini-wait"), _miniWaitHtml = _miniWait ? _miniWait.innerHTML : "";
 $("btn-game").addEventListener("click", () => {
+  if (_miniWait) _miniWait.innerHTML = _miniWaitHtml;
   initAudio();   // 매칭 알림음이 나도록 (모바일은 사용자 터치 후에만 소리 허용)
   StackGame.open({ db: db, uid: uid, nick: state.nick });
 });
@@ -1210,7 +1212,7 @@ function hoursTick() {
   // 첫 화면: 닫혀 있으면 큰 공지만, 열려 있으면 OPEN 띠 + 동의
   const big = $("hours-big"), cb = $("consent-body"), ho = $("hours-open");
   if (big && cb && ho) {
-    big.hidden = open; cb.hidden = !open; ho.hidden = !open;
+    big.hidden = open; cb.hidden = !open; ho.hidden = !open; $("btn-game-closed").hidden = open;
     if (open) $("ho-left").textContent = ADMIN_MODE && m >= 60 ? "(관리자)" : hm(60 - m);
     else $("hb-label").textContent = m < 90 ? "다음 오픈까지" : "오픈까지";
   }
@@ -1227,13 +1229,22 @@ function hoursTick() {
   if (m >= 90 && currentScreen === "chat") { if (hasFirebase) firebaseLeave(); show("ready"); }
   if (m >= 90 || m < 50) _hoursWarned = 0;
 }
-// 큰 공지의 카운트다운(초 단위)
+// 큰 공지·게임 창의 카운트다운(초 단위)
 function hoursCount() {
-  const el = $("hb-left"); if (!el || $("hours-big").hidden) return;
   const sec = Math.floor(((Date.now() + _serverSkew + 9 * 3600e3) % 864e5) / 1000), left = 86400 - sec;
   const p = (x) => String(x).padStart(2, "0");
-  el.textContent = `${p(Math.floor(left / 3600))}:${p(Math.floor(left % 3600 / 60))}:${p(left % 60)}`;
+  const t = `${p(Math.floor(left / 3600))}:${p(Math.floor(left % 3600 / 60))}:${p(left % 60)}`;
+  ["hb-left", "mw-left"].forEach((id) => { const el = $(id); if (el) el.textContent = t; });
+  const mw = $("mw-left"); if (mw && hoursOpen()) mw.parentNode.innerHTML = "🟢 지금 열렸어요! 게임을 닫고 입장하세요";
 }
+// 닫힌 시간 첫 화면에서도 블록 쌓기 (원래 대기 화면의 그 게임)
+$("btn-game-closed").addEventListener("click", () => {
+  initAudio();
+  if (!state.nick) applyNick(true);
+  if (_miniWait) _miniWait.innerHTML = '🕛 오픈까지 <b id="mw-left"></b>';
+  hoursCount();
+  StackGame.open({ db: typeof db !== "undefined" ? db : null, uid: uid, nick: state.nick });
+});
 hoursTick(); hoursCount();
 setInterval(hoursTick, 15000);
 setInterval(hoursCount, 1000);
