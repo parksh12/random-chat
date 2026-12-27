@@ -1199,13 +1199,20 @@ function hoursTick() {
   const m = kstMin(), open = hoursOpen(), st = $("hours-status"), btn = $("btn-start"), box = $("hours-closed");
   if (st && btn && box) {
     if (open) {
-      st.innerHTML = ADMIN_MODE && m >= 60 ? "관리자 모드 · 운영 시간 밖" : `🟢 지금 열려 있어요 · 새벽 1시까지 <b>${hm(60 - m)}</b>`;
+      st.innerHTML = ADMIN_MODE && m >= 60 ? "<b>ADMIN</b><span>관리자 모드 · 운영 시간 밖</span>" : `<b>OPEN</b><span>지금 열려 있어요 · 새벽 1시까지 <em>${hm(60 - m)}</em></span>`;
       st.hidden = false; box.hidden = true; btn.disabled = false; btn.textContent = btn.dataset.label || btn.textContent;
     } else {
       st.hidden = true; box.hidden = false; btn.disabled = true;
       btn.dataset.label = btn.dataset.label || btn.textContent; btn.textContent = "밤 12시에 열려요";
-      $("hours-left").innerHTML = m < 90 ? "오늘은 여기까지예요. 내일 밤 12시에 다시 열려요." : `오늘 밤 12시까지 <b>${hm(1440 - m)}</b> 남았어요`;
+      $("hours-left").innerHTML = m < 90 ? "오늘은 여기까지예요.<br>내일 밤 12시에 다시 열려요." : `오늘 밤 12시까지 <b>${hm(1440 - m)}</b> 남았어요`;
     }
+  }
+  // 첫 화면: 닫혀 있으면 큰 공지만, 열려 있으면 OPEN 띠 + 동의
+  const big = $("hours-big"), cb = $("consent-body"), ho = $("hours-open");
+  if (big && cb && ho) {
+    big.hidden = open; cb.hidden = !open; ho.hidden = !open;
+    if (open) $("ho-left").textContent = ADMIN_MODE && m >= 60 ? "(관리자)" : hm(60 - m);
+    else $("hb-label").textContent = m < 90 ? "다음 오픈까지" : "오픈까지";
   }
   if (ADMIN_MODE) return;
   // 마감 10분 전 안내(새 연결)
@@ -1220,5 +1227,13 @@ function hoursTick() {
   if (m >= 90 && currentScreen === "chat") { if (hasFirebase) firebaseLeave(); show("ready"); }
   if (m >= 90 || m < 50) _hoursWarned = 0;
 }
-hoursTick();
+// 큰 공지의 카운트다운(초 단위)
+function hoursCount() {
+  const el = $("hb-left"); if (!el || $("hours-big").hidden) return;
+  const sec = Math.floor(((Date.now() + _serverSkew + 9 * 3600e3) % 864e5) / 1000), left = 86400 - sec;
+  const p = (x) => String(x).padStart(2, "0");
+  el.textContent = `${p(Math.floor(left / 3600))}:${p(Math.floor(left % 3600 / 60))}:${p(left % 60)}`;
+}
+hoursTick(); hoursCount();
 setInterval(hoursTick, 15000);
+setInterval(hoursCount, 1000);

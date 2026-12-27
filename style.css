@@ -479,11 +479,24 @@ body.brand-hidden .hero-logo, body.brand-hidden .topbrand { opacity: 0; }
 .pc-secret { position: absolute; top: 0; right: 0; width: 56px; height: 56px; min-height: 0; padding: 0; margin: 0; background: transparent; border: 0; box-shadow: none; opacity: 0; cursor: default; -webkit-tap-highlight-color: transparent; }
 .pc-count { position: absolute; top: 10px; right: 12px; font-size: 12px; font-weight: 800; color: var(--fg); background: var(--soft); border: 2px solid var(--line); border-radius: 999px; padding: 3px 10px; pointer-events: none; }
 
-/* 운영 시간(밤 12시~새벽 1시) */
-.hours-status{margin:6px 0 10px;font-size:14px;color:var(--sub)}
-.hours-status b{color:var(--fg)}
-.hours-closed{margin:6px 0 12px;padding:14px 16px;border:var(--bd);border-radius:12px;background:var(--soft);text-align:center}
-.hours-closed>b{display:block;font-size:17px;margin-bottom:6px}
-.hours-closed p{margin:4px 0;font-size:14px;line-height:1.6}
-.hours-left{font-size:15px}
+/* 운영 시간(밤 12시~새벽 1시) — 오방색 포스터 카드 */
+.hours-big{position:relative;margin:4px 0 6px;padding:26px 18px 22px;text-align:center;color:#141414;
+  background:var(--hwang);border:3px solid #141414;border-radius:16px;box-shadow:6px 6px 0 var(--jeok)}
+.hb-tag{position:absolute;top:-15px;left:50%;transform:translateX(-50%) rotate(-2deg);white-space:nowrap;
+  font-size:13px;font-weight:800;color:#fff;background:var(--jeok);border:2.5px solid #141414;border-radius:999px;padding:3px 14px;box-shadow:2px 2px 0 #141414}
+.hb-time{font-family:var(--display);font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:6px 0 14px;white-space:nowrap}
+@media (min-width:440px){.hb-time{font-size:36px}}
+.hb-dash{color:var(--jeok)}
+.hb-count{display:inline-flex;flex-direction:column;align-items:center;gap:2px;background:#141414;color:#fff;border-radius:12px;padding:10px 22px 12px;margin-bottom:14px}
+.hb-count small{font-size:12px;font-weight:700;color:var(--hwang);letter-spacing:.02em}
+#hb-left{font-family:var(--display);font-size:40px;line-height:1;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.hours-big p.hb-desc{margin:0;font-size:15px;font-weight:600;line-height:1.6;color:#141414}
+.hb-desc b{color:var(--jeok)}
+.hours-open,.hours-status{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 14px;padding:9px 12px;
+  border:var(--bd);border-radius:10px;background:var(--soft);font-size:14px;font-weight:600}
+.hours-open b,.hours-status b{font-family:var(--display);font-weight:400;font-size:15px;color:#fff;background:var(--nok);border:2px solid #141414;border-radius:6px;padding:0 8px;letter-spacing:.04em}
+.hours-open em,.hours-status em{font-style:normal;font-weight:800;color:var(--nok)}
+#screen-ready .hours-big{margin:18px 0 14px}
 .hours-note{font-size:14px;margin:0 0 8px}
+@media (max-width:360px){.hb-time{font-size:25px}#hb-left{font-size:34px}}
+.hours-big[hidden],.hours-open[hidden],.hours-status[hidden]{display:none}

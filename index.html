@@ -37,7 +37,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
-  <link rel="stylesheet" href="style.css?v=60">
+  <link rel="stylesheet" href="style.css?v=61">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"랜덤7942","alternateName":["랜덤 7942","random7942"],"url":"https://www.random7942.com/","inLanguage":"ko"},{"@type":"WebApplication","name":"랜덤7942","url":"https://www.random7942.com/","applicationCategory":"CommunicationApplication","operatingSystem":"Web","description":"매일 밤 12시부터 새벽 1시까지, 한 시간만 열리는 익명 랜덤채팅. 회원가입 없이 바로 시작하고, 키보드가 안 내려가는 편한 대화, 사진 전송·저장, 상대방과의 대략적인 거리, 신고 기능, 다크 모드까지. 만 19세 이상 무료.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"펭귄 툴즈","url":"https://penguintools.kr/"}}]}</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5127178209204980" crossorigin="anonymous"></script>
   <!-- 방문 통계(GA4): 페이지 방문만 보냄. 주소의 ?뒤·대화 내용·닉네임은 보내지 않음 -->
@@ -67,6 +67,15 @@
         <div><a class="family-badge" href="https://penguintools.kr/" target="_blank" rel="noopener" title="펭귄 툴즈로 이동">펭귄 툴즈 패밀리 ›</a></div>
         <div class="hero-tag">브레인스토밍 · 익명 아이디어</div>
       </div>
+      <!-- 운영 시간 공지(닫혀 있을 때는 동의 대신 이것만 보임) -->
+      <div id="hours-big" class="hours-big" hidden>
+        <div class="hb-tag">매일 딱 한 시간</div>
+        <div class="hb-time">밤 12시 <span class="hb-dash">~</span> 새벽 1시</div>
+        <div class="hb-count"><small id="hb-label">오픈까지</small><span id="hb-left">--:--:--</span></div>
+        <p class="hb-desc">다 같이 같은 시간에 모여야 빨리 연결돼요.<br>시간 맞춰 다시 와 주세요!</p>
+      </div>
+      <div id="hours-open" class="hours-open" hidden><b>OPEN</b><span>지금 열려 있어요 · 새벽 1시까지 <em id="ho-left"></em></span></div>
+      <div id="consent-body">
       <div class="notice">
         <h2>시작 전 꼭 확인하세요</h2>
         <ul>
@@ -91,6 +100,7 @@
         <span><b>(선택)</b> 위치 정보 사용에 동의합니다. (채팅 중 📍 버튼으로 켜고 끌 수 있어요)</span>
       </label>
       <button id="btn-agree" class="primary" disabled>동의하고 시작하기</button>
+      </div>
     </div>
     <section class="seo-about" aria-labelledby="about-h">
       <h2 id="about-h">랜덤7942는 어떤 곳인가요?</h2>
@@ -124,10 +134,10 @@
       <p>준비되면 아래 버튼을 눌러 익명으로 누군가와 연결하세요.</p>
       <p>내 대화명: <b id="nick-preview">—</b></p>
       <p id="hours-status" class="hours-status" hidden></p>
-      <div id="hours-closed" class="hours-closed" hidden>
-        <b>지금은 문 닫았어요</b>
-        <p>랜덤7942는 <b>매일 밤 12시부터 새벽 1시까지</b>, 딱 한 시간만 열려요. 다 같이 같은 시간에 모여야 빨리 연결되거든요.</p>
-        <p id="hours-left" class="hours-left"></p>
+      <div id="hours-closed" class="hours-big" hidden>
+        <div class="hb-tag">지금은 문 닫았어요</div>
+        <div class="hb-time">밤 12시 <span class="hb-dash">~</span> 새벽 1시</div>
+        <p id="hours-left" class="hb-desc"></p>
       </div>
       <button id="btn-start" class="primary">브레인스토밍 시작</button>
       <p class="fine">대화명은 자동 생성되는 익명 번호입니다.</p>
@@ -247,6 +257,6 @@
   <script src="config.js?v=53"></script>
   <script src="game.js?v=55"></script>
   <script src="photobooth.js?v=3"></script>
-  <script src="app.js?v=58"></script>
+  <script src="app.js?v=59"></script>
 </body>
 </html>
