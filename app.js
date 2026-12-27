@@ -355,6 +355,7 @@ $("btn-game").addEventListener("click", () => {
 
 // ---- 3·4단계: 매칭 & 채팅 ----
 function startMatching() {
+  if (!hoursOpen()) { cancelMatching(); show("ready"); hoursTick(); return; }   // 운영 시간 밖
   // 혼자 오래 기다리면 안내 문구 노출
   const hint = $("wait-hint");
   if (hint) hint.style.display = "none";
@@ -1185,3 +1186,39 @@ document.querySelectorAll("a.family-badge").forEach((a) => {
   new MutationObserver(() => { if (!$("screen-waiting").classList.contains("active")) off(); })
     .observe($("screen-waiting"), { attributes: true, attributeFilter: ["class"] });
 })();
+
+
+// ================= 운영 시간: 매일 밤 12시~새벽 1시(한국 시간) =================
+// 새 연결은 00:00~01:00, 하던 대화는 01:30까지. 서버 규칙(database.rules.json)에서도 같은 시간으로 막는다.
+// 기기 시계 대신 Firebase 서버 시각(_serverSkew 보정)을 쓴다. 관리자(?admin=1)는 예외.
+function kstMin() { return Math.floor(((Date.now() + _serverSkew + 9 * 3600e3) % 864e5) / 6e4); }
+function hoursOpen() { return ADMIN_MODE || kstMin() < 60; }
+function hm(m) { const h = Math.floor(m / 60), r = m % 60; return h ? (r ? `${h}시간 ${r}분` : `${h}시간`) : `${Math.max(1, r)}분`; }
+let _hoursWarned = 0;
+function hoursTick() {
+  const m = kstMin(), open = hoursOpen(), st = $("hours-status"), btn = $("btn-start"), box = $("hours-closed");
+  if (st && btn && box) {
+    if (open) {
+      st.innerHTML = ADMIN_MODE && m >= 60 ? "관리자 모드 · 운영 시간 밖" : `🟢 지금 열려 있어요 · 새벽 1시까지 <b>${hm(60 - m)}</b>`;
+      st.hidden = false; box.hidden = true; btn.disabled = false; btn.textContent = btn.dataset.label || btn.textContent;
+    } else {
+      st.hidden = true; box.hidden = false; btn.disabled = true;
+      btn.dataset.label = btn.dataset.label || btn.textContent; btn.textContent = "밤 12시에 열려요";
+      $("hours-left").innerHTML = m < 90 ? "오늘은 여기까지예요. 내일 밤 12시에 다시 열려요." : `오늘 밤 12시까지 <b>${hm(1440 - m)}</b> 남았어요`;
+    }
+  }
+  if (ADMIN_MODE) return;
+  // 마감 10분 전 안내(새 연결)
+  if (m >= 50 && m < 60 && _hoursWarned < 1 && (currentScreen === "waiting" || currentScreen === "chat")) {
+    _hoursWarned = 1;
+    if (currentScreen === "chat") addSystem("10분 뒤 새 연결이 닫혀요. 하던 대화는 1시 30분까지 이어갈 수 있어요.");
+  }
+  // 1시가 지나면 대기 중이던 사람은 대기 해제
+  if (m >= 60 && currentScreen === "waiting") { cancelMatching(); show("ready"); }
+  // 1시 20분: 대화 종료 10분 전 안내, 1시 30분: 대화 종료
+  if (m >= 80 && m < 90 && _hoursWarned < 2 && currentScreen === "chat") { _hoursWarned = 2; addSystem("10분 뒤 오늘 대화가 끝나요. 내일 밤 12시에 다시 열려요."); }
+  if (m >= 90 && currentScreen === "chat") { if (hasFirebase) firebaseLeave(); show("ready"); }
+  if (m >= 90 || m < 50) _hoursWarned = 0;
+}
+hoursTick();
+setInterval(hoursTick, 15000);

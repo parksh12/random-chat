@@ -478,3 +478,12 @@ body.brand-hidden .hero-logo, body.brand-hidden .topbrand { opacity: 0; }
 #screen-waiting .card { position: relative; }
 .pc-secret { position: absolute; top: 0; right: 0; width: 56px; height: 56px; min-height: 0; padding: 0; margin: 0; background: transparent; border: 0; box-shadow: none; opacity: 0; cursor: default; -webkit-tap-highlight-color: transparent; }
 .pc-count { position: absolute; top: 10px; right: 12px; font-size: 12px; font-weight: 800; color: var(--fg); background: var(--soft); border: 2px solid var(--line); border-radius: 999px; padding: 3px 10px; pointer-events: none; }
+
+/* 운영 시간(밤 12시~새벽 1시) */
+.hours-status{margin:6px 0 10px;font-size:14px;color:var(--sub)}
+.hours-status b{color:var(--fg)}
+.hours-closed{margin:6px 0 12px;padding:14px 16px;border:var(--bd);border-radius:12px;background:var(--soft);text-align:center}
+.hours-closed>b{display:block;font-size:17px;margin-bottom:6px}
+.hours-closed p{margin:4px 0;font-size:14px;line-height:1.6}
+.hours-left{font-size:15px}
+.hours-note{font-size:14px;margin:0 0 8px}

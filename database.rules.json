@@ -182,7 +182,7 @@
     "queue": {
       ".read": "auth != null",
       "$uid": {
-        ".write": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && (!newData.exists() || (now % 86400000 >= 54000000 && now % 86400000 < 57600000) || auth.uid === 'xWHVAy6ZEmOTIDsbpVL0xumHMH33')",
         "nick": { ".validate": "newData.isString() && newData.val().length <= 30 && (!newData.val().beginsWith('관리자') || $uid === 'xWHVAy6ZEmOTIDsbpVL0xumHMH33')" },
         "ts": { ".validate": "newData.isNumber() && newData.val() <= now" },
         "claimedBy": {
@@ -212,7 +212,7 @@
       ".indexOn": ["ts"],
       "$rid": {
         ".read": "auth != null && data.child('members').child(auth.uid).exists()",
-        ".write": "auth != null && !data.exists() && newData.child('members').child(auth.uid).exists()",
+        ".write": "auth != null && !data.exists() && newData.child('members').child(auth.uid).exists() && ((now % 86400000 >= 54000000 && now % 86400000 < 57900000) || auth.uid === 'xWHVAy6ZEmOTIDsbpVL0xumHMH33')",
         "members": {
           "$m": {
             ".write": "auth != null && auth.uid === $m && data.exists() && newData.exists()",
@@ -237,7 +237,7 @@
         },
         "messages": {
           "$mid": {
-            ".write": "auth != null && !data.exists() && root.child('rooms').child($rid).child('members').child(auth.uid).exists()",
+            ".write": "auth != null && !data.exists() && root.child('rooms').child($rid).child('members').child(auth.uid).exists() && ((now % 86400000 >= 54000000 && now % 86400000 < 59400000) || auth.uid === 'xWHVAy6ZEmOTIDsbpVL0xumHMH33')",
             ".validate": "newData.child('sender').val() === auth.uid && newData.child('ts').val() === now && ((newData.child('type').val() === 'text' && newData.child('text').isString() && newData.child('text').val().length <= 2000 && newData.parent().parent().parent().parent().child('rate').child(auth.uid).child('t').val() === now) || (newData.child('type').val() === 'photo' && newData.child('content').isString() && newData.child('content').val().beginsWith('data:image/') && newData.child('content').val().length <= 1500000 && newData.parent().parent().parent().parent().child('rate').child(auth.uid).child('p').val() === now))"
           }
         }
