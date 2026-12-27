@@ -1168,28 +1168,28 @@ document.querySelectorAll("a.family-badge").forEach((a) => {
 });
 
 // 비밀 버튼: 「상대를 찾는 중」 카드·첫 화면 카드 오른쪽 위를 누르면 현재 접속자 수 표시, 다시 누르면 숨김
-function secretCount(btnId, boxId, screenId) {
+function secretCount(btnId, boxId, screenId, short) {
   const btn = $(btnId), box = $(boxId);
   if (!btn || !box) return;
   let ref = null;
   const off = () => { if (ref) { ref.off(); ref = null; } box.hidden = true; };
   btn.addEventListener("click", () => {
     if (!box.hidden) { off(); return; }
-    box.hidden = false; box.textContent = "접속자 확인 중…";
-    if (!hasFirebase || !uid) { box.textContent = "접속자 수를 불러올 수 없어요"; return; }
+    box.hidden = false; box.textContent = short ? "…" : "접속자 확인 중…";
+    if (!hasFirebase || !uid) { box.textContent = short ? "-" : "접속자 수를 불러올 수 없어요"; return; }
     ref = db.ref("online");
     ref.on("value", (snap) => {
       const fresh = now() - 70000; let n = 0;   // 70초 내 갱신된 접속만(관리자 집계와 같은 기준)
       snap.forEach((ch) => { if ((ch.val() || 0) >= fresh) n++; });
-      box.textContent = "현재 접속자 " + Math.max(n, 1) + "명";
-    }, () => { box.textContent = "접속자 수를 불러올 수 없어요"; ref = null; });
+      box.textContent = (short ? "" : "현재 접속자 ") + Math.max(n, 1) + "명";
+    }, () => { box.textContent = short ? "-" : "접속자 수를 불러올 수 없어요"; ref = null; });
   });
   // 그 화면을 벗어나면 자동으로 숨김
   new MutationObserver(() => { if (!$(screenId).classList.contains("active")) off(); })
     .observe($(screenId), { attributes: true, attributeFilter: ["class"] });
 }
 secretCount("pc-secret", "pc-count", "screen-waiting");
-secretCount("pc-secret-1", "pc-count-1", "screen-consent");
+secretCount("pc-secret-1", "pc-count-1", "screen-consent", true);   // 첫 화면은 「1명」만(로고와 안 겹치게)
 
 
 // ================= 운영 시간: 매일 밤 12시~새벽 1시(한국 시간) =================
