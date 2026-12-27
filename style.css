@@ -512,4 +512,4 @@ body.brand-hidden .hero-logo, body.brand-hidden .topbrand { opacity: 0; }
 @media (max-width:360px){.hb-time{font-size:25px}#hb-left{font-size:34px}}
 .hours-big[hidden],.hours-open[hidden],.hours-status[hidden],.game-btn[hidden]{display:none}
 .hours-game{margin:16px 0 4px}
-#pc-count-1 { top: -13px; right: 14px; background: var(--card); }
+#pc-count-1 { top: -8px; right: 14px; background: var(--card); }
