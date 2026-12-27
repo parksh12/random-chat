@@ -1167,9 +1167,9 @@ document.querySelectorAll("a.family-badge").forEach((a) => {
   });
 });
 
-// 비밀 버튼: 「상대를 찾는 중」 카드 오른쪽 위를 누르면 현재 접속자 수 표시, 다시 누르면 숨김
-(function () {
-  const btn = $("pc-secret"), box = $("pc-count");
+// 비밀 버튼: 「상대를 찾는 중」 카드·첫 화면 카드 오른쪽 위를 누르면 현재 접속자 수 표시, 다시 누르면 숨김
+function secretCount(btnId, boxId, screenId) {
+  const btn = $(btnId), box = $(boxId);
   if (!btn || !box) return;
   let ref = null;
   const off = () => { if (ref) { ref.off(); ref = null; } box.hidden = true; };
@@ -1184,10 +1184,12 @@ document.querySelectorAll("a.family-badge").forEach((a) => {
       box.textContent = "현재 접속자 " + Math.max(n, 1) + "명";
     }, () => { box.textContent = "접속자 수를 불러올 수 없어요"; ref = null; });
   });
-  // 대기 화면을 벗어나면 자동으로 숨김
-  new MutationObserver(() => { if (!$("screen-waiting").classList.contains("active")) off(); })
-    .observe($("screen-waiting"), { attributes: true, attributeFilter: ["class"] });
-})();
+  // 그 화면을 벗어나면 자동으로 숨김
+  new MutationObserver(() => { if (!$(screenId).classList.contains("active")) off(); })
+    .observe($(screenId), { attributes: true, attributeFilter: ["class"] });
+}
+secretCount("pc-secret", "pc-count", "screen-waiting");
+secretCount("pc-secret-1", "pc-count-1", "screen-consent");
 
 
 // ================= 운영 시간: 매일 밤 12시~새벽 1시(한국 시간) =================
